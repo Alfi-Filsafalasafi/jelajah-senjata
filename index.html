@@ -36,6 +36,7 @@ html,body{margin:0;height:100%;background:#1c0f06;overflow:hidden;touch-action:n
 <div id="portrait"><div class="ic">📱</div>Putar HP kamu ke mode landscape ya!</div>
 
 <div id="stage">
+  <div id="btnMute" class="a t btn" style="left:30px;top:145px;width:74px;height:74px;z-index:100;border-radius:50%;background:radial-gradient(circle,#a5602a,#6b3515);border:5px solid #d9a441;box-shadow:0 4px 8px rgba(0,0,0,.4);font-size:36px">🔊</div>
 
   <!-- LAYAR JUDUL -->
   <section id="home" class="screen on" style="background-image:var(--bg_home)">
@@ -96,6 +97,8 @@ html,body{margin:0;height:100%;background:#1c0f06;overflow:hidden;touch-action:n
 const IMG = 'assets/image/';
 const EXT = '.png';              // ubah ke .jpg / .webp bila perlu
 const BG_EXT = '.png';           // ekstensi bg_home & bg_pertanyaan
+const AUDIO_BGM = 'assets/audio/bg-audio.mp3';   // musik latar (ubah ekstensi bila perlu)
+const BGM_VOLUME = 0.4;          // 0 - 1
 const TIME = 15;                 // detik per soal
 const CHAR = {tunjuk:'menunjuk', benar:'senang', salah:'semangat'};  // nama file karakter
 // Kunci jawaban (periksa kembali materinya). img = nama file gambar.
@@ -133,7 +136,14 @@ let order, qi, score, checked, left, tick, slots;
 const BUBBLE = 'Ayo, lengkapi informasi senjata tradisional berikut dengan cara menyeret jawaban yang tepat!';
 const setChar = k => $('#char').style.backgroundImage = `var(--${CHAR[k]})`;
 
+const bgm = new Audio(AUDIO_BGM); bgm.loop = true; bgm.volume = BGM_VOLUME;
+let muted = false, started = false;
+const playBgm = () => { if(!muted) bgm.play().catch(()=>{}); };
+$('#btnMute').onclick = () => { muted=!muted; $('#btnMute').textContent = muted?'🔇':'🔊'; if(muted) bgm.pause(); else if(started) playBgm(); };
+document.addEventListener('visibilitychange', () => { if(document.hidden) bgm.pause(); else if(started) playBgm(); });
+
 async function start(){
+  started = true; playBgm();
   try{
     if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
     await screen.orientation.lock('landscape');
