@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Jelajah Museum Senjata Tradisional Indonesia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1c0f06;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:'Lora',Georgia,serif;font-weight:700}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;background-size:cover;background-position:center}
+.screen.on{display:block}
+.a{position:absolute;box-sizing:border-box}
+.b{background-size:100% 100%;background-repeat:no-repeat}
+.c{background-size:contain;background-repeat:no-repeat;background-position:center}
+.t{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.cream{color:#fbe9c4;text-shadow:0 2px 3px rgba(40,15,0,.7)}
+.brown{color:#5a2e12}
+.btn{cursor:pointer;transition:transform .12s}.btn:active{transform:scale(.95)}
+.card{position:relative;width:100%;height:100%;box-sizing:border-box;background:var(--kotak8) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#5a2e12;font-size:22px;padding:0 8px;cursor:grab;touch-action:none;line-height:1.05}
+.card.drag{z-index:60;cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4));transition:none}
+.slot .card{font-size:34px}
+.cell{position:absolute;width:150px;height:82px}
+.slot{border-radius:20px}
+.slot.ok{box-shadow:0 0 0 6px #3aa34a,0 0 24px #3aa34a}
+.slot.no{box-shadow:0 0 0 6px #c0392b,0 0 24px #c0392b}
+#portrait{display:none;position:fixed;inset:0;z-index:9999;background:#3b2410;color:#f5deb3;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:24px;padding:24px}
+#portrait .ic{font-size:72px;margin-bottom:12px;animation:r 2s infinite}
+@keyframes r{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#portrait{display:flex}}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="portrait"><div class="ic">📱</div>Putar HP kamu ke mode landscape ya!</div>
+
+<div id="stage">
+
+  <!-- LAYAR JUDUL -->
+  <section id="home" class="screen on" style="background-image:var(--bg_home)">
+    <div class="a b t cream" style="left:600px;top:50px;width:400px;height:160px;background-image:var(--kotak6);font-size:36px;flex-direction:column"><div style="font-size:44px">IPS Kelas 5</div><div style="font-size:24px;margin-top:6px">Fase C · Semester 2 SD</div></div>
+    <div class="a b t brown" style="left:160px;top:190px;width:1280px;height:360px;background-image:var(--kertas_terbuka);font-size:50px;white-space:nowrap;line-height:1.15;padding-bottom:26px">Jelajah Museum<br>Senjata Tradisional Indonesia</div>
+    <div class="a b t cream" style="left:380px;top:570px;width:840px;height:80px;background-image:var(--kotak5);font-size:28px;font-style:italic">“Mengenal Jejak Sejarah, Menelusuri Kehebatan Nusantara”</div>
+    <div id="btnStart" class="a b t cream btn" style="left:600px;top:685px;width:400px;height:150px;background-image:var(--kotak9);font-size:64px">Start ▶</div>
+  </section>
+
+  <!-- LAYAR SOAL -->
+  <section id="quiz" class="screen" style="background-image:var(--bg_pertanyaan)">
+    <div id="btnHome" class="a c btn" style="left:24px;top:20px;width:110px;height:110px;background-image:var(--home)"></div>
+    <div class="a b t cream" style="left:150px;top:25px;width:290px;height:140px;background-image:var(--kotak7);flex-direction:column"><div style="font-size:34px">IPS Kelas 5</div><div style="font-size:17px;margin-top:2px">Fase C · Semester 2</div></div>
+    <div class="a b t cream" style="left:450px;top:8px;width:620px;height:190px;background-image:var(--kotak6);font-size:31px;white-space:nowrap;padding-top:4px">Jelajah Museum<br>Senjata Tradisional Indonesia</div>
+
+    <div id="bubble" class="a b t brown" style="left:1030px;top:8px;width:350px;height:185px;background-image:var(--kotak_percakapan);font-size:19px;padding:14px 34px 42px 30px"></div>
+    <div id="char" class="a c" style="left:1376px;top:5px;width:224px;height:322px;background-image:var(--menunjuk);z-index:5"></div>
+
+    <div id="qText" class="a b t brown" style="left:250px;top:180px;width:900px;height:150px;background-image:var(--kertas_terbuka);font-size:23px;line-height:1.2;white-space:nowrap">Apa nama senjata tradisional tersebut<br>dan berasal dari daerah manakah senjata itu?</div>
+    <div id="qNum" class="a t cream" style="left:150px;top:176px;width:130px;height:40px;font-size:21px;background:#5a2e12;border:3px solid #d9a441;border-radius:22px"></div>
+
+    <div class="a b" style="left:50px;top:302px;width:1100px;height:488px;background-image:var(--kotak1)"></div>
+    <div class="a" style="left:140px;top:400px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#f3dfb2 0,#ead3a0 70%,rgba(234,211,160,0) 72%);box-shadow:0 0 0 4px rgba(217,164,65,.45)"></div>
+    <div id="wImg" class="a c" style="left:150px;top:408px;width:280px;height:285px"></div>
+
+    <div class="a c" style="left:495px;top:393px;width:92px;height:92px;background-image:var(--nama_senjata)"></div>
+    <div class="a b t cream" style="left:605px;top:393px;width:290px;height:50px;background-image:var(--kotak5);font-size:24px">Nama Senjata :</div>
+    <div class="a b slot" id="slotName" style="left:605px;top:452px;width:450px;height:90px;background:rgba(190,150,90,.15);border:4px dashed #b78a4a"><div class="a t" style="inset:0;font-size:56px;color:#b78a4a;pointer-events:none">?</div></div>
+
+    <div class="a c" style="left:495px;top:557px;width:92px;height:92px;background-image:var(--maps)"></div>
+    <div class="a b t cream" style="left:605px;top:557px;width:290px;height:50px;background-image:var(--kotak5);font-size:24px">Asal Senjata :</div>
+    <div class="a b slot" id="slotOrigin" style="left:605px;top:616px;width:450px;height:90px;background:rgba(190,150,90,.15);border:4px dashed #b78a4a"><div class="a t" style="inset:0;font-size:56px;color:#b78a4a;pointer-events:none">?</div></div>
+
+    <div class="a b" style="left:1150px;top:273px;width:450px;height:520px;background-image:var(--kotak2)"></div>
+    <div class="a t cream" style="left:1220px;top:396px;width:314px;height:40px;font-size:21px">Pilihan Jawaban di Sini:</div>
+    <div id="pool" class="a" style="left:1220px;top:446px;width:314px;height:280px"></div>
+
+    <div id="timer" class="a b t cream" style="left:25px;top:772px;width:310px;height:110px;background-image:var(--kotak_timer);font-size:52px;padding-left:80px">00:15</div>
+    <div class="a b" style="left:370px;top:785px;width:780px;height:95px;background-image:var(--geser_jawaban)"></div>
+    <div id="btnCek" class="a b t cream btn" style="left:1260px;top:778px;width:320px;height:105px;background-image:var(--kotak3);font-size:34px;padding-bottom:6px">✔ Cek Jawaban</div>
+  </section>
+
+  <!-- LAYAR HASIL -->
+  <section id="result" class="screen" style="background-image:var(--bg_home)">
+    <div class="a b" style="left:350px;top:110px;width:900px;height:680px;background-image:var(--kotak1)"></div>
+    <div class="a c" style="left:130px;top:330px;width:240px;height:480px;background-image:var(--senang);z-index:3"></div>
+    <div class="a t brown" style="left:350px;top:204px;width:900px;height:90px;font-size:64px">Selesai!</div>
+    <div id="stars" class="a t" style="left:350px;top:270px;width:900px;height:130px;font-size:96px;letter-spacing:12px"></div>
+    <div id="finalScore" class="a t brown" style="left:350px;top:410px;width:900px;height:100px;font-size:60px"></div>
+    <div id="finalMsg" class="a t brown" style="left:450px;top:510px;width:700px;height:90px;font-size:28px"></div>
+    <div id="btnAgain" class="a b t cream btn" style="left:430px;top:620px;width:360px;height:140px;background-image:var(--kotak9);font-size:38px">Main Lagi</div>
+    <div id="btnBeranda" class="a b t cream btn" style="left:830px;top:630px;width:340px;height:125px;background-image:var(--kotak3);font-size:34px;padding-bottom:6px">Beranda</div>
+  </section>
+</div>
+
+<script>
+/* ===== PENGATURAN ===== */
+const IMG = 'assets/image/';
+const EXT = '.png';              // ubah ke .jpg / .webp bila perlu
+const BG_EXT = '.png';           // ekstensi bg_home & bg_pertanyaan
+const TIME = 15;                 // detik per soal
+const CHAR = {tunjuk:'menunjuk', benar:'senang', salah:'semangat'};  // nama file karakter
+// Kunci jawaban (periksa kembali materinya). img = nama file gambar.
+const W = [
+  {name:'Clurit',  origin:'Madura (Jawa Timur)', img:'clurit', ex:['Jawa Timur']},
+  {name:'Keris',   origin:'Jawa Timur',          img:'keris', ex:['Jawa Barat','Jawa Tengah','Madura (Jawa Timur)']},
+  {name:'Kujang',  origin:'Jawa Barat',          img:'kurang', ex:['Jawa Tengah']},
+  {name:'Mandau',  origin:'Kalimantan',          img:'mandau'},
+  {name:'Rencong', origin:'Aceh',                img:'rencong'}
+];
+const EXTRA_NAMES = ['Badik'];
+const EXTRA_ORIGINS = ['Sumatera','Sulawesi Selatan','Papua','Maluku'];
+/* ======================= */
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage');
+['bg_home','bg_pertanyaan'].forEach(n => stage.style.setProperty('--'+n, `url(${IMG+n+BG_EXT})`));
+['clurit','geser_jawaban','home','keris','kertas_terbuka','kotak_percakapan','kotak_timer','kotak1','kotak2','kotak3','kotak5','kotak6','kotak7','kotak8','kotak9','kurang','mandau','maps','menunjuk','nama_senjata','rencong','semangat','senang']
+  .forEach(n => stage.style.setProperty('--'+n, `url(${IMG+n+EXT})`));
+
+let scale = 1;
+function fit(){
+  scale = Math.min(innerWidth/1600, innerHeight/900);
+  stage.style.transform = `scale(${scale})`;
+  stage.style.left = (innerWidth-1600*scale)/2+'px';
+  stage.style.top  = (innerHeight-900*scale)/2+'px';
+}
+addEventListener('resize', fit); fit();
+
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id===id)); };
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (arr,n) => shuffle(arr).slice(0,n);
+
+let order, qi, score, checked, left, tick, slots;
+const BUBBLE = 'Ayo, lengkapi informasi senjata tradisional berikut dengan cara menyeret jawaban yang tepat!';
+const setChar = k => $('#char').style.backgroundImage = `var(--${CHAR[k]})`;
+
+async function start(){
+  try{
+    if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    await screen.orientation.lock('landscape');
+  }catch(e){}
+  order = shuffle(W); qi = 0; score = 0;
+  show('quiz'); loadQ();
+}
+
+function loadQ(){
+  const w = order[qi]; checked = false;
+  $('#qNum').textContent = `Soal ${qi+1}/${order.length}`;
+  $('#wImg').style.backgroundImage = `var(--${w.img})`;
+  $('#bubble').textContent = BUBBLE; $('#bubble').style.fontSize='19px'; setChar('tunjuk');
+  $('#btnCek').textContent = '✔ Cek Jawaban';
+  slots = {name:$('#slotName'), origin:$('#slotOrigin')};
+  Object.values(slots).forEach(s => { s.classList.remove('ok','no'); s.querySelectorAll('.card').forEach(c=>c.remove()); s.firstElementChild.style.display='flex'; });
+
+  const otherNames = W.filter(x=>x!==w).map(x=>x.name).concat(EXTRA_NAMES);
+  const allOrigins = W.filter(x=>x!==w).map(x=>x.origin).concat(EXTRA_ORIGINS).filter(o=>!(w.ex||[]).includes(o));
+  const cards = shuffle([w.name, ...pick(otherNames,2), w.origin, ...pick(allOrigins,2)]);
+  const pool = $('#pool'); pool.innerHTML = '';
+  cards.forEach((txt,i) => {
+    const cell = document.createElement('div'); cell.className='cell';
+    cell.style.left = (i%2)*164+'px'; cell.style.top = (i/2|0)*94+'px';
+    const c = document.createElement('div'); c.className='card'; c.textContent=txt; c.dataset.v=txt;
+    if(txt.length>9) c.style.fontSize='17px';
+    c.addEventListener('pointerdown', onDown);
+    cell.append(c); pool.append(cell);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(tick); left = TIME; drawTime();
+  tick = setInterval(()=>{ left--; drawTime(); if(left<=0){ clearInterval(tick); if(!checked) check(); } },1000);
+}
+function drawTime(){ $('#timer').textContent = `00:${String(Math.max(left,0)).padStart(2,'0')}`; }
+
+/* ===== Drag & drop ===== */
+let drag = null;
+function stagePt(e){ const r = stage.getBoundingClientRect(); return {x:(e.clientX-r.left)/scale, y:(e.clientY-r.top)/scale}; }
+function onDown(e){
+  if(checked) return;
+  const c = e.currentTarget; c.setPointerCapture(e.pointerId);
+  drag = {c, sx:e.clientX, sy:e.clientY, moved:false, from:c.parentElement.classList.contains('slot')?c.parentElement:null, home:c.dataset.home};
+  c.classList.add('drag');
+  c.onpointermove = onMove; c.onpointerup = onUp; c.onpointercancel = onUp;
+}
+function onMove(e){
+  if(!drag) return;
+  const dx=(e.clientX-drag.sx)/scale, dy=(e.clientY-drag.sy)/scale;
+  if(Math.abs(dx)+Math.abs(dy)>8) drag.moved=true;
+  drag.c.style.transform = `translate(${dx}px,${dy}px)`;
+}
+function homeCell(c){ return [...document.querySelectorAll('.cell')].find(x=>x.dataset.card===c.dataset.v) ; }
+function onUp(e){
+  if(!drag) return; const {c,moved,from} = drag; drag=null;
+  c.classList.remove('drag'); c.style.transform=''; c.onpointermove=c.onpointerup=c.onpointercancel=null;
+  const p = stagePt(e);
+  let target = null;
+  if(moved){
+    for(const s of Object.values(slots)){ const r=s.getBoundingClientRect(), R=stage.getBoundingClientRect();
+      const x0=(r.left-R.left)/scale,y0=(r.top-R.top)/scale,x1=x0+r.width/scale,y1=y0+r.height/scale;
+      if(p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1) target=s; }
+  } else {
+    target = from ? null : Object.values(slots).find(s=>!s.querySelector('.card'));
+  }
+  place(c, target);
+}
+const cellOf = new Map();
+function place(c, slot){
+  if(!cellOf.has(c)) cellOf.set(c, c.parentElement);
+  const home = cellOf.get(c);
+  if(slot){
+    const old = slot.querySelector('.card');
+    if(old && old!==c) home.isConnected && cellOf.get(old).append(old);
+    slot.append(c); slot.firstElementChild.style.display='none';
+  } else home.append(c);
+  Object.values(slots).forEach(s => { if(!s.querySelector('.card')) s.firstElementChild.style.display='flex'; });
+  c.classList.toggle('in-slot', !!slot);
+}
+
+/* ===== Cek jawaban ===== */
+function check(){
+  clearInterval(tick); checked = true;
+  const w = order[qi];
+  const a = slots.name.querySelector('.card')?.dataset.v, b = slots.origin.querySelector('.card')?.dataset.v;
+  const okN = a===w.name, okO = b===w.origin;
+  slots.name.classList.add(okN?'ok':'no'); slots.origin.classList.add(okO?'ok':'no');
+  score += (okN?10:0) + (okO?10:0);
+  const bub = $('#bubble');
+  if(okN&&okO){ setChar('benar'); bub.textContent='Hebat! Dua-duanya benar! 🎉'; }
+  else { setChar('salah'); bub.textContent = `Semangat! Jawaban yang benar: ${w.name} dari ${w.origin}.`; bub.style.fontSize='17px'; }
+  if(okN&&okO) bub.style.fontSize='25px';
+  $('#char').classList.remove('pop'); void $('#char').offsetWidth; $('#char').classList.add('pop');
+  $('#btnCek').textContent = qi===order.length-1 ? 'Lihat Hasil ▶' : 'Lanjut ▶';
+}
+function next(){
+  if(qi < order.length-1){ qi++; loadQ(); }
+  else finish();
+}
+function finish(){
+  clearInterval(tick);
+  const max = order.length*20, stars = score>=max*.8?3:score>=max*.5?2:1;
+  $('#stars').textContent = '⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  $('#finalScore').textContent = `Skor: ${score} / ${max}`;
+  $('#finalMsg').textContent = stars===3?'Luar biasa! Kamu jago mengenal senjata tradisional!':stars===2?'Bagus! Ayo coba lagi untuk bintang penuh.':'Jangan menyerah, ayo belajar lagi dan coba lagi!';
+  show('result');
+}
+
+$('#btnStart').onclick = start;
+$('#btnCek').onclick = () => checked ? next() : check();
+$('#btnHome').onclick = $('#btnBeranda').onclick = () => { clearInterval(tick); show('home'); };
+$('#btnAgain').onclick = start;
+</script>
+</body>
+</html>
